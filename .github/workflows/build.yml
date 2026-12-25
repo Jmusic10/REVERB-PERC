@@ -1,0 +1,15 @@
+name: VST3 Windows
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --target ReverbPerc_VST3 --parallel 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ReverbPerc-VST3-Windows
+          path: build/ReverbPerc_artefacts/Release/VST3/
